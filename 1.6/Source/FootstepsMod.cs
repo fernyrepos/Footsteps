@@ -30,6 +30,8 @@ namespace Footsteps
             if (ModsConfig.IsActive("ferny.PerspectiveShift"))
                 listing.CheckboxLabeled("FS_LimitFootstepsPlayerCharacter".Translate(), ref settings.limitToPlayerCharacter);
             listing.Gap();
+            listing.CheckboxLabeled("FS_EnableDebugLogging".Translate(), ref settings.enableDebugLogging);
+            listing.Gap();
             listing.Label("FS_FootstepRate".Translate(settings.footstepRate.ToString("F1")));
             settings.footstepRate = listing.Slider(settings.footstepRate, 0.5f, 5f);
             listing.End();

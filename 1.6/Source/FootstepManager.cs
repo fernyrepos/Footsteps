@@ -166,6 +166,9 @@ namespace Footsteps
             var info = SoundInfo.InMap(new TargetInfo(cell, map));
             info.volumeFactor = FootstepsMod.settings.volume;
             sound.PlayOneShot(info);
+
+            if (FootstepsMod.settings.enableDebugLogging && Find.Selector.IsSelected(pawn))
+                Log.Message($"[Footsteps] {pawn.LabelShort} walked on {terrain.defName}: footstep profile: {profile} -> sound: {sound}");
         }
 
         private static bool IsSpeedEnabled(FootstepsSettings settings)

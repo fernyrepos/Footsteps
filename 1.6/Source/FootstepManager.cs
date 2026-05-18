@@ -69,6 +69,12 @@ namespace Footsteps
                             autoAssignedProfiles[terrain] = profile;
                             break;
                         }
+
+                        if (terrain.categoryType == TerrainDef.TerrainCategoryType.Stone && profileCats.Contains(StuffCategoryDefOf.Stony))
+                        {
+                            autoAssignedProfiles[terrain] = profile;
+                            break;
+                        }
                     }
 
                     var profileMats = profile.materials;

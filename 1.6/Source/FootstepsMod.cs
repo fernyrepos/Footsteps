@@ -31,6 +31,7 @@ namespace Footsteps
                 listing.CheckboxLabeled("FS_LimitFootstepsPlayerCharacter".Translate(), ref settings.limitToPlayerCharacter);
             listing.Gap();
             listing.CheckboxLabeled("FS_EnableDebugLogging".Translate(), ref settings.enableDebugLogging);
+            listing.CheckboxLabeled("FS_DisableFootstepsInFog".Translate(), ref settings.disableInFog);
             listing.Gap();
             listing.Label("FS_FootstepRate".Translate(settings.footstepRate.ToString("F1")));
             settings.footstepRate = listing.Slider(settings.footstepRate, 0.5f, 5f);

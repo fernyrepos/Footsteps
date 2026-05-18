@@ -107,6 +107,7 @@ namespace Footsteps
 
             if (!settings.enableAnimals && pawn.RaceProps.Animal) return;
             if (settings.limitToPlayerFaction && pawn.Faction != Faction.OfPlayer) return;
+            if (settings.disableInFog && map.fogGrid.IsFogged(pawn.Position)) return;
             if (perspectiveShiftCheck != null && settings.limitToPlayerCharacter && !perspectiveShiftCheck(pawn)) return;
 
             var nextCell = pather.nextCell;

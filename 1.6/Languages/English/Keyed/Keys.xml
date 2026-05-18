@@ -9,5 +9,6 @@
   <FS_LimitFootstepsPlayerFaction>Limit footsteps to player faction</FS_LimitFootstepsPlayerFaction>
   <FS_LimitFootstepsPlayerCharacter>Limit footsteps to player character</FS_LimitFootstepsPlayerCharacter>
   <FS_EnableDebugLogging>Enable debug logging (selected pawn only)</FS_EnableDebugLogging>
+  <FS_DisableFootstepsInFog>Disable footsteps in fog</FS_DisableFootstepsInFog>
   <FS_FootstepRate>Footstep rate per tile: {0}</FS_FootstepRate>
 </LanguageData>

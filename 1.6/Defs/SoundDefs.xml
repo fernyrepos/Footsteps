@@ -112,7 +112,7 @@
             <clipFolderPath>Metallic</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -146,7 +146,7 @@
             <clipFolderPath>Snowy</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -214,7 +214,7 @@
             <clipFolderPath>Water</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>20~25</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>

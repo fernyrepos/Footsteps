@@ -10,7 +10,7 @@
             <clipFolderPath>Asphalt</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -27,7 +27,7 @@
             <clipFolderPath>Bushes</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -44,7 +44,7 @@
             <clipFolderPath>Cloth</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -61,7 +61,7 @@
             <clipFolderPath>Concrete</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -78,7 +78,7 @@
             <clipFolderPath>Glass</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -95,7 +95,7 @@
             <clipFolderPath>Grates</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -129,7 +129,7 @@
             <clipFolderPath>Sand</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -163,7 +163,7 @@
             <clipFolderPath>Ice</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -180,7 +180,7 @@
             <clipFolderPath>Soil</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -197,7 +197,7 @@
             <clipFolderPath>Stoney</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>5~10</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -214,7 +214,7 @@
             <clipFolderPath>Water</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>20~25</volumeRange>
+        <volumeRange>25~35</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -231,7 +231,7 @@
             <clipFolderPath>Wood</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -248,7 +248,7 @@
             <clipFolderPath>WoodCreak</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>3~8</volumeRange>
+        <volumeRange>5~10</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>

@@ -37,33 +37,6 @@
   </Operation>
 
   <Operation Class="PatchOperationAddModExtension">
-    <xpath>/Defs/TerrainDef[defName="WaterShallow"]</xpath>
-    <value>
-      <li Class="Footsteps.FootstepExtension">
-        <footstepProfile>FS_Water</footstepProfile>
-      </li>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAddModExtension">
-    <xpath>/Defs/TerrainDef[defName="WaterDeep"]</xpath>
-    <value>
-      <li Class="Footsteps.FootstepExtension">
-        <footstepProfile>FS_Water</footstepProfile>
-      </li>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAddModExtension">
-    <xpath>/Defs/TerrainDef[defName="Marsh"]</xpath>
-    <value>
-      <li Class="Footsteps.FootstepExtension">
-        <footstepProfile>FS_Water</footstepProfile>
-      </li>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAddModExtension">
     <xpath>/Defs/TerrainDef[defName="Mud"]</xpath>
     <value>
       <li Class="Footsteps.FootstepExtension">

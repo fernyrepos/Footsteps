@@ -51,6 +51,12 @@ namespace Footsteps
                 if (terrain.HasModExtension<FootstepExtension>()) continue;
                 foreach (var profile in profiles)
                 {
+                    if (terrain.IsWater && profile == DefsOf.FS_Water)
+                    {
+                        autoAssignedProfiles[terrain] = profile;
+                        break;
+                    }
+
                     var profileCats = profile.stuffCategories;
                     if (!profileCats.NullOrEmpty())
                     {
@@ -160,7 +166,12 @@ namespace Footsteps
             if (map.snowGrid.GetDepth(cell) > SnowDepthThreshold)
                 profile = DefsOf.FS_Snowy;
 
-            if (profile == null) return;
+            var usedFallback = false;
+            if (profile == null)
+            {
+                profile = DefsOf.FS_Stoney;
+                usedFallback = true;
+            }
 
             var sound = (profile.creakSound != null && Rand.Chance(profile.creakChance)) ? profile.creakSound : profile.soundDef;
             var info = SoundInfo.InMap(new TargetInfo(cell, map));
@@ -168,7 +179,12 @@ namespace Footsteps
             sound.PlayOneShot(info);
 
             if (FootstepsMod.settings.enableDebugLogging && Find.Selector.IsSelected(pawn))
-                Log.Message($"[Footsteps] {pawn.LabelShort} walked on {terrain.defName}: footstep profile: {profile} -> sound: {sound}");
+            {
+                if (usedFallback)
+                    Log.Error($"[Footsteps] No footstep profile assigned for terrain: {terrain.defName} - using FS_Stoney fallback");
+                else
+                    Log.Message($"[Footsteps] {pawn.LabelShort} walked on {terrain.defName}: {profile.defName} -> {sound.defName}");
+            }
         }
 
         private static bool IsSpeedEnabled(FootstepsSettings settings)

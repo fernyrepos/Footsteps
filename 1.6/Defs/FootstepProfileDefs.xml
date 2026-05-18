@@ -13,6 +13,9 @@
   <Footsteps.FootstepProfileDef>
     <defName>FS_Cloth</defName>
     <soundDef>FS_Cloth</soundDef>
+    <materials>
+      <li>Cloth</li>
+    </materials>
   </Footsteps.FootstepProfileDef>
 
   <Footsteps.FootstepProfileDef>

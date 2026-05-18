@@ -9,6 +9,7 @@ namespace Footsteps
         public SoundDef soundDef;
         public SoundDef creakSound;
         public List<StuffCategoryDef> stuffCategories;
+        public List<ThingDef> materials;
         public float creakChance;
     }
 }

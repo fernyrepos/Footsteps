@@ -40,6 +40,7 @@ namespace Footsteps
             public float lastMovePercent;
             public int lastFootstepIndex;
             public IntVec3 lastNextCell;
+            public float wasdDistance;
         }
 
         private static void AutoAssignProfiles()
@@ -51,18 +52,28 @@ namespace Footsteps
                 foreach (var profile in profiles)
                 {
                     var profileCats = profile.stuffCategories;
-                    if (profileCats.NullOrEmpty()) continue;
-
-                    if (terrain.MadeFromStuff && !terrain.stuffCategories.NullOrEmpty() &&
-                        terrain.stuffCategories.Any(sc => profileCats.Contains(sc)))
+                    if (!profileCats.NullOrEmpty())
                     {
-                        autoAssignedProfiles[terrain] = profile;
-                        break;
+                        if (terrain.MadeFromStuff && !terrain.stuffCategories.NullOrEmpty() &&
+                            terrain.stuffCategories.Any(sc => profileCats.Contains(sc)))
+                        {
+                            autoAssignedProfiles[terrain] = profile;
+                            break;
+                        }
+
+                        if (!terrain.costList.NullOrEmpty() && terrain.costList.Any(cl =>
+                            cl.thingDef.stuffProps != null &&
+                            !cl.thingDef.stuffProps.categories.NullOrEmpty() &&
+                            cl.thingDef.stuffProps.categories.Any(c => c != null && profileCats.Contains(c))))
+                        {
+                            autoAssignedProfiles[terrain] = profile;
+                            break;
+                        }
                     }
 
-                    if (!terrain.costList.NullOrEmpty() && terrain.costList.Any(cl =>
-                        cl.thingDef.stuffProps?.categories != null &&
-                        cl.thingDef.stuffProps.categories.Any(c => profileCats.Contains(c))))
+                    var profileMats = profile.materials;
+                    if (!profileMats.NullOrEmpty() && !terrain.costList.NullOrEmpty() &&
+                        terrain.costList.Any(cl => profileMats.Contains(cl.thingDef)))
                     {
                         autoAssignedProfiles[terrain] = profile;
                         break;
@@ -87,16 +98,6 @@ namespace Footsteps
             if (perspectiveShiftCheck != null && settings.limitToPlayerCharacter && !perspectiveShiftCheck(pawn)) return;
 
             var nextCell = pather.nextCell;
-            var terrain = map.terrainGrid.TerrainAt(nextCell);
-            var profile = terrain.GetModExtension<FootstepExtension>()?.footstepProfile;
-
-            if (profile == null)
-                autoAssignedProfiles.TryGetValue(terrain, out profile);
-
-            if (map.snowGrid.GetDepth(nextCell) > SnowDepthThreshold)
-                profile = DefsOf.FS_Snowy;
-
-            if (profile == null) return;
 
             var state = states.GetValue(pawn, _ => new PawnState());
             var movePct = pather.MovePercentage;
@@ -119,18 +120,46 @@ namespace Footsteps
                 return;
             }
 
-            var soundToPlay = profile.soundDef;
-            if (profile.creakSound != null && Rand.Chance(profile.creakChance))
-                soundToPlay = profile.creakSound;
-
-            var info = SoundInfo.InMap(new TargetInfo(pawn.Position, map));
-            info.volumeFactor = settings.volume;
-
             for (var i = state.lastFootstepIndex + 1; i <= targetIndex; i++)
-                soundToPlay.PlayOneShot(info);
+                PlayFootstepAt(pawn, nextCell);
 
             state.lastFootstepIndex = targetIndex;
             state.lastMovePercent = movePct;
+        }
+
+        public static void ProcessWASD(Pawn pawn, Vector3 oldPos, Vector3 newPos)
+        {
+            var settings = FootstepsMod.settings;
+            if (!IsSpeedEnabled(settings) || (settings.limitToPlayerFaction && pawn.Faction != Faction.OfPlayer)) return;
+            if (perspectiveShiftCheck != null && settings.limitToPlayerCharacter && !perspectiveShiftCheck(pawn)) return;
+
+            var state = states.GetValue(pawn, _ => new PawnState());
+            state.wasdDistance += (newPos - oldPos).magnitude;
+
+            var stepDist = 1f / Mathf.Max(settings.footstepRate, 0.1f);
+            if (state.wasdDistance >= stepDist)
+            {
+                state.wasdDistance %= stepDist;
+                PlayFootstepAt(pawn, pawn.Position);
+            }
+        }
+
+        private static void PlayFootstepAt(Pawn pawn, IntVec3 cell)
+        {
+            var map = pawn.Map;
+            var terrain = map.terrainGrid.TerrainAt(cell);
+            var profile = terrain.GetModExtension<FootstepExtension>()?.footstepProfile ??
+                         (autoAssignedProfiles.TryGetValue(terrain, out var p) ? p : null);
+
+            if (map.snowGrid.GetDepth(cell) > SnowDepthThreshold)
+                profile = DefsOf.FS_Snowy;
+
+            if (profile == null) return;
+
+            var sound = (profile.creakSound != null && Rand.Chance(profile.creakChance)) ? profile.creakSound : profile.soundDef;
+            var info = SoundInfo.InMap(new TargetInfo(cell, map));
+            info.volumeFactor = FootstepsMod.settings.volume;
+            sound.PlayOneShot(info);
         }
 
         private static bool IsSpeedEnabled(FootstepsSettings settings)

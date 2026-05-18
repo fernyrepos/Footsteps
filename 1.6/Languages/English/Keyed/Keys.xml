@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FS_FootstepVolume>Footstep volume: {0}</FS_FootstepVolume>
+  <FS_EnableFootsteps1x>Enable footsteps at 1× speed</FS_EnableFootsteps1x>
+  <FS_EnableFootsteps2x>Enable footsteps at 2× speed</FS_EnableFootsteps2x>
+  <FS_EnableFootsteps3x>Enable footsteps at 3× speed</FS_EnableFootsteps3x>
+  <FS_EnableFootstepsMisc>Enable footsteps at other speeds</FS_EnableFootstepsMisc>
+  <FS_EnableFootstepsAnimals>Enable footsteps for animals</FS_EnableFootstepsAnimals>
+  <FS_LimitFootstepsPlayerFaction>Limit footsteps to player faction</FS_LimitFootstepsPlayerFaction>
+  <FS_LimitFootstepsPlayerCharacter>Limit footsteps to player character</FS_LimitFootstepsPlayerCharacter>
+  <FS_FootstepRate>Footstep rate per tile: {0}</FS_FootstepRate>
+</LanguageData>

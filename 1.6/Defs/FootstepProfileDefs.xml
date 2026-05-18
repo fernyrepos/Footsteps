@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Asphalt</defName>
+    <soundDef>FS_Asphalt</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Bushes</defName>
+    <soundDef>FS_Bushes</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Cloth</defName>
+    <soundDef>FS_Cloth</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Concrete</defName>
+    <soundDef>FS_Concrete</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Glass</defName>
+    <soundDef>FS_Glass</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Grates</defName>
+    <soundDef>FS_Grates</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Metallic</defName>
+    <soundDef>FS_Metallic</soundDef>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Sand</defName>
+    <soundDef>FS_Sand</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Snowy</defName>
+    <soundDef>FS_Snowy</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Soil</defName>
+    <soundDef>FS_Soil</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Stoney</defName>
+    <soundDef>FS_Stoney</soundDef>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Water</defName>
+    <soundDef>FS_Water</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
+    <defName>FS_Wood</defName>
+    <soundDef>FS_Wood</soundDef>
+    <creakSound>FS_Wood_Creak</creakSound>
+    <creakChance>0.1</creakChance>
+    <stuffCategories>
+      <li>Woody</li>
+    </stuffCategories>
+  </Footsteps.FootstepProfileDef>
+</Defs>

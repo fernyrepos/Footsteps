@@ -10,8 +10,8 @@
             <clipFolderPath>Asphalt</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -27,8 +27,8 @@
             <clipFolderPath>Bushes</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -44,8 +44,8 @@
             <clipFolderPath>Cloth</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -61,8 +61,8 @@
             <clipFolderPath>Concrete</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -78,8 +78,8 @@
             <clipFolderPath>Glass</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -95,8 +95,8 @@
             <clipFolderPath>Grates</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -112,8 +112,8 @@
             <clipFolderPath>Metallic</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -129,8 +129,8 @@
             <clipFolderPath>Sand</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -146,8 +146,8 @@
             <clipFolderPath>Snowy</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -163,8 +163,8 @@
             <clipFolderPath>Soil</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -180,8 +180,8 @@
             <clipFolderPath>Stoney</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -197,8 +197,8 @@
             <clipFolderPath>Water</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -214,8 +214,8 @@
             <clipFolderPath>Wood</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>
@@ -231,8 +231,8 @@
             <clipFolderPath>WoodCreak</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>25~35</volumeRange>
-        <pitchRange>0.9~1.1</pitchRange>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
     </subSounds>

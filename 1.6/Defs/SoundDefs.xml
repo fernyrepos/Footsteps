@@ -154,6 +154,23 @@
   </SoundDef>
 
   <SoundDef>
+    <defName>FS_Ice</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Ice</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>3~8</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
     <defName>FS_Soil</defName>
     <context>MapOnly</context>
     <subSounds>

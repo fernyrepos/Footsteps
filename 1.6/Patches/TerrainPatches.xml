@@ -76,7 +76,7 @@
     <xpath>/Defs/TerrainDef[defName="Ice"]</xpath>
     <value>
       <li Class="Footsteps.FootstepExtension">
-        <footstepProfile>FS_Snowy</footstepProfile>
+        <footstepProfile>FS_Ice</footstepProfile>
       </li>
     </value>
   </Operation>

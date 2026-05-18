@@ -47,6 +47,11 @@
   </Footsteps.FootstepProfileDef>
 
   <Footsteps.FootstepProfileDef>
+    <defName>FS_Ice</defName>
+    <soundDef>FS_Ice</soundDef>
+  </Footsteps.FootstepProfileDef>
+
+  <Footsteps.FootstepProfileDef>
     <defName>FS_Snowy</defName>
     <soundDef>FS_Snowy</soundDef>
   </Footsteps.FootstepProfileDef>

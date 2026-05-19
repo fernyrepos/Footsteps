@@ -14,7 +14,7 @@ namespace Footsteps
         public bool limitToPlayerCharacter;
         public bool enableDebugLogging;
         public bool disableInFog = true;
-        public float footstepRate = 2f;
+        public float footstepRate = 1f;
 
         public override void ExposeData()
         {
@@ -28,7 +28,7 @@ namespace Footsteps
             Scribe_Values.Look(ref limitToPlayerCharacter, "limitToPlayerCharacter");
             Scribe_Values.Look(ref enableDebugLogging, "enableDebugLogging");
             Scribe_Values.Look(ref disableInFog, "disableInFog", true);
-            Scribe_Values.Look(ref footstepRate, "footstepRate", 2f);
+            Scribe_Values.Look(ref footstepRate, "footstepRate", 1f);
         }
     }
 }

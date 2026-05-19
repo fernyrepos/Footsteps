@@ -97,11 +97,9 @@ namespace Footsteps
         public static void TryPlayFootstep(Pawn_PathFollower pather)
         {
             var pawn = pather.pawn;
-            if (!pawn.Spawned) return;
-
             var map = pawn.Map;
             if (map == null) return;
-
+            if (pawn.Flying) return;
             var settings = FootstepsMod.settings;
             if (!IsSpeedEnabled(settings)) return;
 

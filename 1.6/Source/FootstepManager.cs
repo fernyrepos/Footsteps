@@ -167,9 +167,6 @@ namespace Footsteps
             if (map.snowGrid.GetDepth(cell) > SnowDepthThreshold)
                 profile = DefsOf.FS_Snowy;
 
-            if (map.thingGrid.ThingsAt(cell).Any(t => t is Plant))
-                profile = DefsOf.FS_Bushes;
-
             var usedFallback = false;
             if (profile == null)
             {

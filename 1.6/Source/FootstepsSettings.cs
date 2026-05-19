@@ -4,7 +4,7 @@ namespace Footsteps
 {
     public class FootstepsSettings : ModSettings
     {
-        public float volume = 0.5f;
+        public float volume = 0.35f;
         public bool enableSpeed1 = true;
         public bool enableSpeed2 = true;
         public bool enableSpeed3 = true;
@@ -18,7 +18,7 @@ namespace Footsteps
 
         public override void ExposeData()
         {
-            Scribe_Values.Look(ref volume, "volume", 0.5f);
+            Scribe_Values.Look(ref volume, "volume", 0.35f);
             Scribe_Values.Look(ref enableSpeed1, "enableSpeed1", true);
             Scribe_Values.Look(ref enableSpeed2, "enableSpeed2", true);
             Scribe_Values.Look(ref enableSpeed3, "enableSpeed3", true);

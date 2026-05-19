@@ -27,7 +27,7 @@
             <clipFolderPath>Bushes</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>10~15</volumeRange>
+        <volumeRange>0~0</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -197,7 +197,7 @@
             <clipFolderPath>Stoney</clipFolderPath>
           </li>
         </grains>
-        <volumeRange>5~10</volumeRange>
+        <volumeRange>10~15</volumeRange>
         <pitchRange>0.95~1.05</pitchRange>
         <sustainLoop>False</sustainLoop>
       </li>

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -18,8 +17,8 @@ namespace Footsteps
         private const float MovePercentEpsilon = 0.001f;
         private const float StepTriggerOffset = 0.5f;
 
-        private static readonly ConditionalWeakTable<Pawn, PawnState> states = new ConditionalWeakTable<Pawn, PawnState>();
-        private static readonly Dictionary<TerrainDef, FootstepProfileDef> autoAssignedProfiles = new Dictionary<TerrainDef, FootstepProfileDef>();
+        private static readonly Dictionary<int, PawnState> states = new Dictionary<int, PawnState>();
+        private static readonly Dictionary<TerrainDef, FootstepProfileDef> resolvedProfiles = new Dictionary<TerrainDef, FootstepProfileDef>();
         private static readonly Func<Pawn, bool> perspectiveShiftCheck;
 
         static FootstepManager()
@@ -48,12 +47,18 @@ namespace Footsteps
             var profiles = DefDatabase<FootstepProfileDef>.AllDefsListForReading;
             foreach (var terrain in DefDatabase<TerrainDef>.AllDefsListForReading)
             {
-                if (terrain.HasModExtension<FootstepExtension>()) continue;
+                var ext = terrain.GetModExtension<FootstepExtension>();
+                if (ext != null)
+                {
+                    resolvedProfiles[terrain] = ext.footstepProfile;
+                    continue;
+                }
+
                 foreach (var profile in profiles)
                 {
                     if (terrain.IsWater && profile == DefsOf.FS_Water)
                     {
-                        autoAssignedProfiles[terrain] = profile;
+                        resolvedProfiles[terrain] = profile;
                         break;
                     }
 
@@ -63,7 +68,7 @@ namespace Footsteps
                         if (terrain.MadeFromStuff && !terrain.stuffCategories.NullOrEmpty() &&
                             terrain.stuffCategories.Any(sc => profileCats.Contains(sc)))
                         {
-                            autoAssignedProfiles[terrain] = profile;
+                            resolvedProfiles[terrain] = profile;
                             break;
                         }
 
@@ -72,13 +77,13 @@ namespace Footsteps
                             !cl.thingDef.stuffProps.categories.NullOrEmpty() &&
                             cl.thingDef.stuffProps.categories.Any(c => c != null && profileCats.Contains(c))))
                         {
-                            autoAssignedProfiles[terrain] = profile;
+                            resolvedProfiles[terrain] = profile;
                             break;
                         }
 
                         if (terrain.categoryType == TerrainDef.TerrainCategoryType.Stone && profileCats.Contains(StuffCategoryDefOf.Stony))
                         {
-                            autoAssignedProfiles[terrain] = profile;
+                            resolvedProfiles[terrain] = profile;
                             break;
                         }
                     }
@@ -87,7 +92,7 @@ namespace Footsteps
                     if (!profileMats.NullOrEmpty() && !terrain.costList.NullOrEmpty() &&
                         terrain.costList.Any(cl => profileMats.Contains(cl.thingDef)))
                     {
-                        autoAssignedProfiles[terrain] = profile;
+                        resolvedProfiles[terrain] = profile;
                         break;
                     }
                 }
@@ -110,7 +115,9 @@ namespace Footsteps
 
             var nextCell = pather.nextCell;
 
-            var state = states.GetValue(pawn, _ => new PawnState());
+            var id = pawn.thingIDNumber;
+            if (!states.TryGetValue(id, out var state))
+                states[id] = state = new PawnState();
             var movePct = pather.MovePercentage;
 
             if (nextCell != state.lastNextCell)
@@ -144,7 +151,9 @@ namespace Footsteps
             if (!IsSpeedEnabled(settings) || (settings.limitToPlayerFaction && pawn.Faction != Faction.OfPlayer)) return;
             if (perspectiveShiftCheck != null && settings.limitToPlayerCharacter && !perspectiveShiftCheck(pawn)) return;
 
-            var state = states.GetValue(pawn, _ => new PawnState());
+            var id = pawn.thingIDNumber;
+            if (!states.TryGetValue(id, out var state))
+                states[id] = state = new PawnState();
             state.wasdDistance += (newPos - oldPos).magnitude;
 
             var stepDist = 1f / Mathf.Max(settings.footstepRate, 0.1f);
@@ -158,9 +167,9 @@ namespace Footsteps
         private static void PlayFootstepAt(Pawn pawn, IntVec3 cell)
         {
             var map = pawn.Map;
+            var settings = FootstepsMod.settings;
             var terrain = map.terrainGrid.TerrainAt(cell);
-            var profile = terrain.GetModExtension<FootstepExtension>()?.footstepProfile ??
-                         (autoAssignedProfiles.TryGetValue(terrain, out var p) ? p : null);
+            resolvedProfiles.TryGetValue(terrain, out var profile);
 
             if (map.snowGrid.GetDepth(cell) > SnowDepthThreshold)
                 profile = DefsOf.FS_Snowy;
@@ -174,10 +183,10 @@ namespace Footsteps
 
             var sound = (profile.creakSound != null && Rand.Chance(profile.creakChance)) ? profile.creakSound : profile.soundDef;
             var info = SoundInfo.InMap(new TargetInfo(cell, map));
-            info.volumeFactor = FootstepsMod.settings.volume;
+            info.volumeFactor = settings.volume;
             sound.PlayOneShot(info);
 
-            if (FootstepsMod.settings.enableDebugLogging && Find.Selector.IsSelected(pawn))
+            if (settings.enableDebugLogging && Find.Selector.IsSelected(pawn))
             {
                 if (usedFallback)
                     Log.Error($"[Footsteps] No footstep profile assigned for terrain: {terrain.defName} - using FS_Stoney fallback");
@@ -185,6 +194,8 @@ namespace Footsteps
                     Log.Message($"[Footsteps] {pawn.LabelShort} walked on {terrain.defName}: {profile.defName} -> {sound.defName}");
             }
         }
+
+        public static void RemoveState(int id) => states.Remove(id);
 
         private static bool IsSpeedEnabled(FootstepsSettings settings)
         {

@@ -11,7 +11,7 @@ namespace Footsteps
         public FootstepsMod(ModContentPack pack) : base(pack)
         {
             settings = GetSettings<FootstepsSettings>();
-            new Harmony("FootstepsMod").PatchAll();
+            new Harmony("FootstepsMod").PatchAll(System.Reflection.Assembly.GetExecutingAssembly());
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
